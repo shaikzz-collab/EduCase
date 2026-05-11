@@ -30,6 +30,9 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 const HomeScreen: React.FC<Props> = ({navigation}) => {
   const dispatch = useAppDispatch();
+  const theme = useAppSelector(s => s.settings.theme);
+  const isDark = theme === 'dark';
+  
   const {list, searchResults, query, status, error, cursor, searchPage, hasMore} =
     useAppSelector(state => state.users);
 
@@ -139,22 +142,22 @@ const HomeScreen: React.FC<Props> = ({navigation}) => {
     if (status === 'loading') {
       return (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color="#0366D6" />
+          <ActivityIndicator size="large" color={isDark ? '#539BF5' : '#0366D6'} />
         </View>
       );
     }
     if (isSearchMode) {
       return (
         <View style={styles.centered}>
-          <Text style={styles.emptyText}>No users found for "{query}"</Text>
+          <Text style={[styles.emptyText, isDark && {color: '#8B949E'}]}>No users found for "{query}"</Text>
         </View>
       );
     }
     return null;
-  }, [status, isSearchMode, query]);
+  }, [status, isSearchMode, query, isDark]);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isDark && {backgroundColor: '#0D1117'}]}>
       <SearchBar
         value={query}
         onChangeText={handleQueryChange}
@@ -177,7 +180,7 @@ const HomeScreen: React.FC<Props> = ({navigation}) => {
           <RefreshControl
             refreshing={status === 'loading' && data.length === 0}
             onRefresh={handleRefresh}
-            tintColor="#0366D6"
+            tintColor={isDark ? '#539BF5' : '#0366D6'}
           />
         }
         // ── Performance optimizations ─────────────────

@@ -61,53 +61,53 @@ const SettingsScreen: React.FC = () => {
   }, [dispatch]);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView style={[styles.container, isDark && {backgroundColor: '#0D1117'}]} contentContainerStyle={styles.content}>
       {/* GitHub Token */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>GitHub API Token</Text>
-        <Text style={styles.hint}>
+      <View style={[styles.section, isDark && {backgroundColor: '#1C2128', borderColor: '#30363D'}]}>
+        <Text style={[styles.sectionTitle, isDark && {color: '#8B949E'}]}>GitHub API Token</Text>
+        <Text style={[styles.hint, isDark && {color: '#8B949E'}]}>
           Optional personal access token to raise the rate limit from 60 to
           5,000 requests per hour. Generate one at github.com/settings/tokens.
         </Text>
         <TextInput
-          style={styles.tokenInput}
+          style={[styles.tokenInput, isDark && {backgroundColor: '#0D1117', borderColor: '#30363D', color: '#F0F6FC'}]}
           value={tokenInput}
           onChangeText={setTokenInput}
           placeholder="ghp_xxxxxxxxxxxx"
-          placeholderTextColor="#8A949E"
+          placeholderTextColor={isDark ? '#484F58' : '#8A949E'}
           autoCapitalize="none"
           autoCorrect={false}
           secureTextEntry={true}
           accessibilityLabel="GitHub personal access token input"
         />
         <TouchableOpacity
-          style={styles.saveBtn}
+          style={[styles.saveBtn, isDark && {backgroundColor: '#1F6FEB'}]}
           onPress={handleSaveToken}
           accessibilityLabel="Save token"
           accessibilityRole="button">
           <Text style={styles.saveBtnText}>Save Token</Text>
         </TouchableOpacity>
         {githubToken && (
-          <View style={styles.tokenActive}>
-            <Text style={styles.tokenActiveText}>✅ Token active</Text>
+          <View style={[styles.tokenActive, isDark && {backgroundColor: '#16311C'}]}>
+            <Text style={[styles.tokenActiveText, isDark && {color: '#3FB950'}]}>✅ Token active</Text>
           </View>
         )}
       </View>
 
       {/* Theme */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Appearance</Text>
-        <View style={styles.row}>
+      <View style={[styles.section, isDark && {backgroundColor: '#1C2128', borderColor: '#30363D'}]}>
+        <Text style={[styles.sectionTitle, isDark && {color: '#8B949E'}]}>Appearance</Text>
+        <View style={[styles.row, isDark && {borderBottomColor: '#30363D'}]}>
           <View>
-            <Text style={styles.rowLabel}>Dark Mode</Text>
-            <Text style={styles.rowSub}>
+            <Text style={[styles.rowLabel, isDark && {color: '#F0F6FC'}]}>Dark Mode</Text>
+            <Text style={[styles.rowSub, isDark && {color: '#8B949E'}]}>
               {isDark ? 'Currently: Dark' : 'Currently: Light'}
             </Text>
           </View>
           <Switch
             value={isDark}
             onValueChange={handleThemeToggle}
-            trackColor={{false: '#E1E4E8', true: '#0366D6'}}
+            trackColor={{false: '#E1E4E8', true: '#1F6FEB'}}
             thumbColor="#FFFFFF"
             accessibilityLabel="Toggle dark mode"
           />
@@ -115,35 +115,35 @@ const SettingsScreen: React.FC = () => {
       </View>
 
       {/* Cache */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Data & Cache</Text>
+      <View style={[styles.section, isDark && {backgroundColor: '#1C2128', borderColor: '#30363D'}]}>
+        <Text style={[styles.sectionTitle, isDark && {color: '#8B949E'}]}>Data & Cache</Text>
         <TouchableOpacity
-          style={styles.dangerBtn}
+          style={[styles.dangerBtn, isDark && {borderColor: '#F85149'}]}
           onPress={handleClearCache}
           accessibilityLabel="Clear cache"
           accessibilityRole="button">
-          <Text style={styles.dangerBtnText}>🗑️  Clear User Cache</Text>
+          <Text style={[styles.dangerBtnText, isDark && {color: '#F85149'}]}>🗑️  Clear User Cache</Text>
         </TouchableOpacity>
-        <Text style={styles.hint}>
+        <Text style={[styles.hint, isDark && {color: '#8B949E'}]}>
           Removes locally cached user list. Bookmarks are stored separately
           and will not be affected.
         </Text>
       </View>
 
       {/* About */}
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>About</Text>
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>App Version</Text>
-          <Text style={styles.rowSub}>{APP_VERSION}</Text>
+      <View style={[styles.section, isDark && {backgroundColor: '#1C2128', borderColor: '#30363D'}]}>
+        <Text style={[styles.sectionTitle, isDark && {color: '#8B949E'}]}>About</Text>
+        <View style={[styles.row, isDark && {borderBottomColor: '#30363D'}]}>
+          <Text style={[styles.rowLabel, isDark && {color: '#F0F6FC'}]}>App Version</Text>
+          <Text style={[styles.rowSub, isDark && {color: '#8B949E'}]}>{APP_VERSION}</Text>
         </View>
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>API</Text>
-          <Text style={styles.rowSub}>GitHub REST API v3</Text>
+        <View style={[styles.row, isDark && {borderBottomColor: '#30363D'}]}>
+          <Text style={[styles.rowLabel, isDark && {color: '#F0F6FC'}]}>API</Text>
+          <Text style={[styles.rowSub, isDark && {color: '#8B949E'}]}>GitHub REST API v3</Text>
         </View>
-        <View style={styles.row}>
-          <Text style={styles.rowLabel}>Framework</Text>
-          <Text style={styles.rowSub}>React Native 0.85 + TypeScript</Text>
+        <View style={[styles.row, isDark && {borderBottomColor: '#00000000'}]}>
+          <Text style={[styles.rowLabel, isDark && {color: '#F0F6FC'}]}>Framework</Text>
+          <Text style={[styles.rowSub, isDark && {color: '#8B949E'}]}>React Native 0.85 + TypeScript</Text>
         </View>
       </View>
     </ScrollView>

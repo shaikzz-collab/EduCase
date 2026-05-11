@@ -9,6 +9,7 @@ import RepoDetailScreen from '../screens/RepoDetailScreen';
 import SearchScreen from '../screens/SearchScreen';
 import BookmarksScreen from '../screens/BookmarksScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import {useAppDispatch, useAppSelector} from '../store/hooks';
 import type {RootStackParamList, RootTabParamList} from '../types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -24,8 +25,17 @@ const HEADER_STYLE = {
 //  Home Stack: List → UserDetail → RepoDetail
 // ─────────────────────────────────────────────
 function HomeStack() {
+  const theme = useAppSelector(s => s.settings.theme);
+  const isDark = theme === 'dark';
+
+  const dynamicHeader = {
+    headerStyle: {backgroundColor: isDark ? '#1C2128' : '#24292E'},
+    headerTintColor: '#FFFFFF',
+    headerTitleStyle: {fontWeight: '700' as const},
+  };
+
   return (
-    <Stack.Navigator screenOptions={HEADER_STYLE}>
+    <Stack.Navigator screenOptions={dynamicHeader}>
       <Stack.Screen
         name="Home"
         component={HomeScreen}
@@ -49,13 +59,25 @@ function HomeStack() {
 //  Root Tab Navigator (4 tabs)
 // ─────────────────────────────────────────────
 export default function AppNavigator() {
+  const theme = useAppSelector(s => s.settings.theme);
+  const isDark = theme === 'dark';
+
+  const dynamicHeader = {
+    headerStyle: {backgroundColor: isDark ? '#1C2128' : '#24292E'},
+    headerTintColor: '#FFFFFF',
+    headerTitleStyle: {fontWeight: '700' as const},
+  };
+
   return (
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={{
           headerShown: false,
-          tabBarStyle: styles.tabBar,
-          tabBarActiveTintColor: '#0366D6',
+          tabBarStyle: [
+            styles.tabBar,
+            {backgroundColor: isDark ? '#1C2128' : '#FFFFFF'},
+          ],
+          tabBarActiveTintColor: isDark ? '#539BF5' : '#0366D6',
           tabBarInactiveTintColor: '#8A949E',
           tabBarLabelStyle: styles.tabLabel,
         }}>
@@ -75,7 +97,7 @@ export default function AppNavigator() {
           options={{
             title: 'Search',
             headerShown: true,
-            ...HEADER_STYLE,
+            ...dynamicHeader,
             tabBarIcon: ({color}) => (
               <Text style={{fontSize: 20, color}}>🔍</Text>
             ),
@@ -87,7 +109,7 @@ export default function AppNavigator() {
           options={{
             title: 'Bookmarks',
             headerShown: true,
-            ...HEADER_STYLE,
+            ...dynamicHeader,
             tabBarIcon: ({color}) => (
               <Text style={{fontSize: 20, color}}>🔖</Text>
             ),
@@ -99,7 +121,7 @@ export default function AppNavigator() {
           options={{
             title: 'Settings',
             headerShown: true,
-            ...HEADER_STYLE,
+            ...dynamicHeader,
             tabBarIcon: ({color}) => (
               <Text style={{fontSize: 20, color}}>⚙️</Text>
             ),

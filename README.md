@@ -26,7 +26,7 @@ A production-quality React Native (CLI + TypeScript) application that demonstrat
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/EduCase.git
+git clone https://github.com/shaikzz-collab/EduCase.git
 cd EduCase
 
 # 2. Install JS dependencies
